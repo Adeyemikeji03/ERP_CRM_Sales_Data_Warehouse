@@ -22,40 +22,7 @@ The final data model supports business analysis, ad-hoc SQL queries, and Power B
 ## 3. Data Warehouse Architecture
 
 The project follows a three-layer Medallion Architecture.
-
-```text
-       CRM and ERP Source Data
-              (CSV Files)
-                   |
-                   v
-          +----------------+
-          |  BRONZE LAYER  |
-          |    Raw Data    |
-          |  SQL Tables    |
-          +----------------+
-                   |
-                   v
-          +----------------+
-          |  SILVER LAYER  |
-          | Data Cleaning  |
-          | Transformation |
-          |  SQL Tables    |
-          +----------------+
-                   |
-                   v
-          +----------------+
-          |   GOLD LAYER   |
-          | Business-Ready |
-          |     Views      |
-          +----------------+
-                   |
-                   v
-          +----------------+
-          | BUSINESS       |
-          | INTELLIGENCE   |
-          | SQL / Power BI |
-          +----------------+
-```
+![](https://github.com/Adeyemikeji03/ERP_CRM_Sales_Data_Warehouse/blob/main/Doc/Data%20Architecture.png)
 
 ### Bronze Layer — Raw Data
 
@@ -101,53 +68,7 @@ The Gold layer supports downstream analytical use cases, including:
 ## 4. Data Flow
 
 The following diagram illustrates how data moves from the CRM and ERP source files through the Bronze, Silver, and Gold layers.
-
-```text
-                 DATA FLOW
-                     |
-                     v
-          +----------------------+
-          |     SOURCE FILES     |
-          +----------------------+
-             CRM          ERP
-              |            |
-              v            v
-    +----------------+  +----------------+
-    | BRONZE: CRM    |  | BRONZE: ERP    |
-    | crm_cust_info  |  | erp_cust_az12  |
-    | crm_prd_info   |  | erp_loc_a101   |
-    | crm_sales_     |  | erp_px_cat_    |
-    | details        |  | g1v2           |
-    +----------------+  +----------------+
-              |            |
-              v            v
-    +----------------+  +----------------+
-    | SILVER: CRM    |  | SILVER: ERP    |
-    | crm_cust_info  |  | erp_cust_az12  |
-    | crm_prd_info   |  | erp_loc_a101   |
-    | crm_sales_     |  | erp_px_cat_    |
-    | details        |  | g1v2           |
-    +----------------+  +----------------+
-              |            |
-              +------+-----+
-                     |
-                     v
-          +----------------------+
-          |      GOLD LAYER      |
-          +----------------------+
-          | gold.fact_sales      |
-          | gold.dim_customers   |
-          | gold.dim_products    |
-          +----------------------+
-                     |
-                     v
-          +----------------------+
-          | ANALYTICS & REPORTING|
-          +----------------------+
-          | SQL Queries          |
-          | Power BI Dashboards  |
-          +----------------------+
-```
+![](https://github.com/Adeyemikeji03/ERP_CRM_Sales_Data_Warehouse/blob/main/Doc/Data%20Flow.png)
 
 ### Data Flow Process
 
