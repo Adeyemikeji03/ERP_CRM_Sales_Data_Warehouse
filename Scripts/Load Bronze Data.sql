@@ -1,4 +1,4 @@
-```sql
+
 -- ============================================================
 -- Stored Procedure: Bronze.Load_Bronze
 -- Purpose:
@@ -292,5 +292,4 @@ BEGIN
     END CATCH 
 
 END
-```
 
