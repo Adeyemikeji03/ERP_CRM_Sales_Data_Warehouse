@@ -103,20 +103,7 @@ The Gold views provide datasets for SQL analysis and Power BI reporting, enablin
 After creating the Gold layer, the data was organized using a **Star Schema** dimensional modeling approach. The model consists of one central sales fact view connected to two dimension views: customer and product.
 
 ### Star Schema Structure
-
-```text
-             gold.dim_customers
-                    |
-                    | 1
-                    |
-                    | N
-              gold.fact_sales
-                    |
-                    | N
-                    |
-                    | 1
-              gold.dim_products
-```
+![](https://github.com/Adeyemikeji03/ERP_CRM_Sales_Data_Warehouse/blob/main/Doc/Data%20Model.jfif)
 
 ### Fact and Dimension Views
 
