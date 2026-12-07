@@ -98,7 +98,66 @@ The customer and product dimensions provide descriptive information, while the s
 
 The Gold views provide datasets for SQL analysis and Power BI reporting, enabling business users to examine sales, customer, and product performance.
 
-## 5. Project Requirements
+## 5. Data Model
+
+After creating the Gold layer, the data was organized using a **Star Schema** dimensional modeling approach. The model consists of one central sales fact view connected to two dimension views: customer and product.
+
+### Star Schema Structure
+
+```text
+             gold.dim_customers
+                    |
+                    | 1
+                    |
+                    | N
+              gold.fact_sales
+                    |
+                    | N
+                    |
+                    | 1
+              gold.dim_products
+```
+
+### Fact and Dimension Views
+
+**1. `gold.fact_sales` — Fact View**
+
+The central view contains sales transaction data, including order numbers, dates, sales amounts, quantities, and prices. It also includes customer and product surrogate keys to connect transactions to the corresponding dimensions.
+
+**2. `gold.dim_customers` — Customer Dimension**
+
+Contains descriptive customer information, including customer numbers, names, country, gender, marital status, and birthdate. It enables analysis of sales from a customer perspective.
+
+**3. `gold.dim_products` — Product Dimension**
+
+Contains product information, including product names, categories, subcategories, costs, and product lines. It enables analysis of sales by product and category.
+
+### Relationships
+
+The model uses logical one-to-many (1:N) relationships between the dimension views and the fact view.
+
+**Customer to Sales — 1:N**
+
+- Join keys: `gold.dim_customers.customer_key` → `gold.fact_sales.customer_key`
+- One customer can be associated with multiple sales records.
+- Each matched sales record references one customer.
+
+**Product to Sales — 1:N**
+
+- Join keys: `gold.dim_products.product_key` → `gold.fact_sales.product_key`
+- One product can appear in multiple sales records.
+- Each matched sales record references one product.
+
+### Data Model Benefits
+
+- Simplifies analytical queries by separating descriptive attributes from transactional measures.
+- Supports sales analysis by customer, product, category, and date.
+- Makes the Gold layer easier to connect to Power BI.
+- Provides a consistent structure for business intelligence and reporting.
+
+**Implementation note:** These Gold objects are views, and the surrogate keys are generated using `ROW_NUMBER()`. Therefore, the relationships are logical rather than physically enforced primary key and foreign key constraints. The generated keys may also change when the underlying data changes. The joins assume that the dimension matching columns are unique and that each fact row represents one sales record for a product.
+
+## 6. Project Requirements
 
 ### Technical Requirements
 
@@ -120,7 +179,7 @@ The Gold views provide datasets for SQL analysis and Power BI reporting, enablin
 - Prepare consistent, business-ready datasets for analysis.
 - Support reporting on sales, customers, and products.
 
-## 6. BI: Analytics and Reporting (Data Analysis)
+## 7. BI: Analytics and Reporting (Data Analysis)
 
 The Gold layer provides the foundation for business intelligence and analytical reporting.
 
@@ -153,7 +212,7 @@ The Gold views can be queried directly using SQL or connected to Power BI to dev
 
 These reports can help stakeholders monitor performance, identify trends, compare business results, and make data-driven decisions.
 
-## 7. Key Skills Demonstrated
+## 8. Key Skills Demonstrated
 
 - SQL Server database development.
 - T-SQL querying and data transformation.
@@ -167,7 +226,7 @@ These reports can help stakeholders monitor performance, identify trends, compar
 - Business intelligence and data analytics.
 - Data preparation for Power BI.
 
-## 8. Tools and Technologies
+## 9. Tools and Technologies
 
 - Microsoft SQL Server
 - SQL Server Management Studio (SSMS)
@@ -175,7 +234,7 @@ These reports can help stakeholders monitor performance, identify trends, compar
 - CSV files
 - Power BI for downstream reporting and visualization
 
-## 9. Project Outcome
+## 10. Project Outcome
 
 The project delivers a structured SQL Server data warehouse that transforms raw CRM and ERP data into clean, integrated, and business-ready analytical datasets.
 
